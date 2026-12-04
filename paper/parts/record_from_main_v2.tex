@@ -1,0 +1,243 @@
+% record_from_main_v2.tex -- public copy made by paper/deposit/build_release.py from the working manuscript.
+% Every line that prints a number ends with a comment "% src: ..." that names the stored file and the key the
+% number comes from; paper/check_numbers.py reads these comments (its header explains their forms) and
+% docs/NUMBERS_TO_FILES.tsv of the package lists the files. Comment-only lines of the working manuscript (notes
+% for the author) are not part of this copy; nothing that is printed differs.
+\section{Record of the main text: full captions and protocol details}
+\label{sm:record}
+
+This section keeps, word for word, the passages of an earlier version of the main text that describe how and when
+each analysis was fixed and run, together with the full captions of the main-text figures. The main text now states
+the protocol in one paragraph of its Methods (``Protocol'') and keeps short captions. Where the main text now words a
+statement differently, the main text holds.
+
+\subsection{Full captions of the main-text figures}
+
+\emph{Figure 1.} What energy certifies, and what a learner can guarantee. % (structural: figure number of the main text)
+(a) A label's energy $E$ fixes an interval containing the label $y$ and its true value $y^*$; the label is used only
+if the width $w$ is at most the tolerance $\tau$.
+(b) Maximal energy error per site at which a label stays certified: flat for averages, falling as $1/n$ for single
+sites and bonds (squares: heavy-hex XXZ at $\Jz=4$, $n=19$, $57$, $115$, from the map; circles: benchmark instances; % src: file:paper/figures/pgf_overview/export_check.txt (rows n=19,57,115, Jz=4)
+bars from the inner to the outer bound, visible only at $n=45$). % src: file:phase3/full_runs/huang/RESULTS.md (n = 45)
+(c) The public labels of the 57-qubit dataset. A cubic model trained on the 45 training labels (orange) and its
+standard $90\%$ interval (the plain jackknife, which has no finite-sample guarantee~\cite{barber2019}; about $0.1\,\tau$ wide, thinner than the line) follow the labels, not the reference (black): % src: rdc:sizes.57.models.poly3_invJ.ood_emulated.levelM (0.9); rdc:sizes.57.models.poly3_invJ.indist_emulated.summary.widthM_tau_median (0.1033)
+at the four test couplings (shaded) the model misses the reference by $2.28$--$3.73\,\tau$. Teal bars, dark rim: the exact interval of % src: file:paper/figures/pgf_overview_rd/export_check.txt (2.28-3.73 tau)
+the $26$ labels kept by the energy filter (certified, from the certification map of main-text Fig.~3). Grey bars, not kept: between the labels of two explicit % src: rdq:jstar.57_m_s.sec2.certified_exact (26)
+states of the window ($19$ training labels: $16$ not certified, dark; % src: file:paper/figures/pgf_overview_rd/export_check.txt (drops 19; 16 not certified)
+$3$ undecided, light; at $\Jz=1.1$--$1.3$ the bars, $13.5$--$18.8\,\tau$ wide, are cut by the axis, with a break mark). % src: file:paper/figures/pgf_overview_rd/export_check.txt (3 undecided; 13.5-18.8 tau wide)
+Right (and upper left): fraction of couplings at which the standard interval contains a held-out public label (open), the reference
+(black) and, for a control model trained on DMRG labels, the reference (grey): at $n=57$, $41$, $0$ and $41$ of the 45 in the % src: file:paper/figures/pgf_overview_rd/export_check.txt (41 of 45, 0 of 45, control 41 of 45)
+training range (at $n=115$ the reference is inside at $11$) and none of the $4$ in the test range for all three, the control included. % src: file:paper/figures/pgf_overview_rd/export_check.txt (0 of 4, 0 of 4, control 0 of 4); rdl:summary.115.models.poly3_invJ.real.ind.truth_covered (11)
+Drawn by a script written with an AI tool (Methods); panels (b) and (c) from the deposited data.
+
+\emph{Figure 2.} What a sample's energy certifies, and what the first stage of the method class does % (structural: figure number of the main text)
+inside the window ($n=57$). (a) The range of the staggered magnetization allowed by the energy, over the coupling $\Jz$ and the energy error per site
+$\de$: the colour is the width of that range, i.e.\ the spread of $\ms$ over all sector states with an
+error per site of at most $\de$ (inner side, from the stored states, as in Fig.~S1; in units of $\tau$, log scale), a property of the model. Teal line: width $=\tau=0.06\,|m_s^{\rm GS}|$ on that inner side; the threshold of the outer side, below which the sector window is proved at most $\tau$ wide, lies at most $9\%$ lower at the twelve couplings compared ($0.2\%$ at $\Jz=1.6$--$3.4$). % src: def:phase3/full_runs/map/DECLARATION.md (tau = 0.06|O_GS|); file:paper/reviews/R10_2026-11-12/scratch/math-map-logic/07_other_claims_out.txt (in/out = 1.0983 at Jz = 1.1, the largest; at most 1.0016 over Jz = 1.6-3.4); derived: 1 - 1/1.0983 = 8.95 % rounded up to 9 %, 1 - 1/1.0016 = 0.16 % rounded up to 0.2 %
+Black line: the published energy error of the dataset at each of its 50 couplings (one dot per coupling, as published, its zigzag at large $\Jz$ included), the four % src: file:paper/figures/pgf_composite_rd/export_check.txt (50 couplings)
+test couplings included.
+(b) The width of the interval of $\ms$ at the published energy, in units of $\tau$, with the statuses of
+main-text Fig.~3. Open dark-grey circles: not certified; the distance between the labels of two explicit states of the
+window, $11.1$--$18.8\,\tau$ at the test couplings (shaded). Light grey, hatched also in (a): undecided ($\Jz=3.2$--$3.4$; at $\Jz=3.4$ the % src: file:paper/figures/pgf_composite_rd/export_check.txt (11.1-18.8 tau apart at the test couplings)
+bar reaches the width of the exact interval, $1.0043\,\tau$). Filled teal circles: certified; the width of the exact % src: file:paper/figures/pgf_composite_rd/export_check.txt (exact interval 1.0043 tau wide, undecided)
+interval, from $0.911\,\tau$ at $\Jz=3.5$ (dashed, also in (a)) to $0.218\,\tau$ at $\Jz=6.0$. The exact interval % src: rdm:rows[n=57,Jz=3.5,label=m_s].exact.width_over_tau (0.91040); rdm:rows[n=57,Jz=6.0,label=m_s].exact.width_over_tau (0.21784); derived: both rounded up
+contains the sector window of (a), so the certified range can begin only where the black line is below the teal
+line.
+Blue diamonds: how far the exact $\ms$ of $19$ sites, which uses no quantum data, lies from the reference of
+$n=57$, in the same units: at most $0.135\,\tau$ at the $26$ certified couplings and $1.05$--$1.47\,\tau$ at the % src: file:paper/figures/pgf_composite_rd/export_check.txt (0.135, 1.05-1.47); rdp:sizes.57.n19_comparison.n_kept (26)
+test couplings.
+(c) Our own device data of the first stage of the sample-based Krylov method class (a superconducting heavy-hex processor, Methods;
+without basis optimization; $\Jz=1.2$, one job): excess $\eta_i(\langle Z_i\rangle-\langle Z_i\rangle_{\rm DMRG})$ at % (Jz grid value)
+each site ($\eta_i=+1$ on the majority colour), positive at all 57 sites ($\Delta\ms=+0.310$). The 4 ringed boundary % src: qpu:points.1.2.device.rec.dm_s (0.3098); file:phase3/full_runs/qpu/RESULTS.md (57/57)
+sites were routed, at the cost of $17\%$ more two-qubit gates. % src: file:phase3/full_runs/qpu/RESULTS.md (4, +17 %)
+(d) Noiseless simulation of the identical circuits, same colour scale: $\Delta\ms=+0.253$, again positive at every % src: qpu:points.1.2.control.rec.dm_s (0.2527)
+site; in this one job the device noise adds $+0.057$. % src: qpu:points.1.2.D3_dm_s_device_minus_control (0.0572)
+Drawn from the deposited data by a script written with an AI tool (Methods).
+
+\emph{Figure 3.} The certification map at the published energies, and the public labels inside it. % (structural: figure number of the main text)
+(a, b) Width of each label's interval at the published energy, in units of $\tau=0.06|o_\GS|$ (log scale), at every % src: def:phase3/full_runs/real_data/DECLARATION.md (tau = 0.06 |O_GS|)
+coupling of the dataset, for $n=57$ and $115$. Filled symbols: certified (width of the exact interval, at most
+$\tau$). Open symbols: not certified (distance between the labels of two explicit states of the window, at least
+$\tau$; for $\Ctwo$ and the local labels, grey, one symbol per three couplings). Light grey, for $\ms$ and $\Czz$: undecided
+(explicit states less than $\tau$ apart, no exact interval within $\tau$ under the declared rule), with a bar up
+to the width of an exact interval where one exists (drawn up to $3\tau$; an arrow marks the one bar cut there, $8.9\,\tau$). % src: file:paper/figures/pgf_map_rd/export_check.txt (exact interval 8.9 tau wide, rounded down; drawn up to 3 tau with an arrow)
+Strip under each panel: the status of every label at every
+coupling (teal: certified; dark grey: not certified; light grey, hatched: undecided). Every certified status rests on hypothesis H of
+main-text Sec.~IV and is the same with the reference-free tolerance; the ``not certified'' statuses do not use
+H and use the reference tolerance (Methods).
+The order parameter $\ms$ is certified at $26$ of the 45 training couplings at $n=57$ ($\Jz=3.5$--$6.0$) and at $21$ % src: rdq:jstar.57_m_s.sec2.certified_exact (26); rdq:jstar.115_m_s.sec2.certified_exact (21)
+at $n=115$ ($\Jz=4.0$--$6.0$), the mean correlation $\Czz$ at $27$ and $21$; no certificate was computed for $\Ctwo$ and the % src: rdq:jstar.57_Czz_bar.sec2.certified_exact (27); rdq:jstar.115_Czz_bar.sec2.certified_exact (21)
+local labels. At $n=115$ states aimed at a local label were stored only for the bulk site at $\Jz=4$, and $92$ of % src: file:paper/figures/pgf_map_rd/export_check.txt (92 of the 200 at n = 115)
+the $200$ local rows are undecided, against $7$ at $n=57$. Light symbols on dashed lines, and dotted cells: the % src: file:paper/figures/pgf_map_rd/export_check.txt (92 of the 200 at n = 115, 7 of the 200 at n = 57)
+extension E1 (declared with the analysis, computed after it), which certifies $27$ ($\ms$) and $25$ ($\Czz$) of the % src: rdeq:jstar.115_m_s.sec2_e1.certified_exact (27); rdeq:jstar.115_Czz_bar.sec2_e1.certified_exact (25)
+45 couplings at $n=115$ and none more at $n=57$. Shaded: the four test couplings, where all seven labels are not
+certified.
+(c, d) The interval of $\ms$ and the public labels (dots), as distances from the reference in units of $\tau$
+(scale linear up to $\pm\tau$, logarithmic beyond; band: between the two explicit states; lines: exact interval,
+dashed with E1; dotted: $\pm\tau/2$). The public labels lie above the reference at every coupling of both sizes, and
+inside the exact interval wherever one exists. The emulated first stage of the method class (circles), at its own energy
+(main-text Sec.~IV~B; at $n=115$ its energy error is more than $3.8$ times the published one), has the same sign % src: file:paper/figures/pgf_map_rd/export_check.txt (more than 3.8 times)
+and the same trend. Drawn from the deposited data by a script written with an AI tool (Methods).
+
+\emph{Figure 4.} The bias against the energy (exploratory data, with the public labels added; the declared tests are in main-text Sec.~V). % (structural: figure number of the main text)
+(a) Bias of $\ms$ against the energy error per site at four couplings. Solid lines: the exact ground state at $n=19$, % src: file:phase3/full_runs/bias_law/code/bias_law.py (n = 19)
+truncated to its most probable configurations. Dashed lines: the parameter-free chord between the ground state and the
+N\'eel state at $n=19$. Open symbols: the stored emulated states at $n=57$ and $115$ (pipeline variants with and without % src: def:phase3/full_runs/map/DECLARATION.md (57, 115)
+noise, shot scans, subsets of perfect samples); stars: our device labels. Filled symbols: the public labels at their
+published energy errors (circles: $n=57$; squares: $n=115$). Seven of these eight labels have between $0.69$ and % src: rdp:sizes.115.P5.rows[Jz=2.5].ratio (0.6962); derived: lower end floored (lesson 7b)
+$0.86$ of the bias that the curve of their coupling gives at the same energy error; the eighth ($n=57$, $\Jz=4.0$) % src: rdp:sizes.57.P5.rows[Jz=1.2].ratio (0.8558)
+has $1.15$ times that bias. The declared test of the curve on the public labels, at all 50 couplings, fails at % src: rdp:sizes.57.P5.rows[Jz=4.0].ratio (1.1502); rdp:sizes.115.P5.all.n_couplings (50)
+$n=115$: $12$ of the $19$ ratios that decide it lie below the declared band (main-text Sec.~V). Colours mark % src: rdp:P5_rule.ratios_outside_115 (12 couplings); rdp:sizes.115.P5.all.n_deciding (19)
+the coupling, written at the end of each curve; the legend, in black, shows the kind of data.
+(b) The emulated label at $n=115$: miss of $\ms$ of the label as generated, of the label corrected with the curve of the $n=57$ emulation, and of % src: def:phase3/full_runs/map/DECLARATION.md (57, 115)
+two classical extrapolations of the truth from $n=19$ and $57$ that use no quantum data. The dip of the corrected label % src: file:phase3/full_runs/bias_law/code/bias_law.py (n = 19, 57)
+near $\Jz=2$ is a change of sign of its residual, not a gain in accuracy. % (coupling read from the figure)
+Drawn from the deposited data by a script written with an AI tool (Methods).
+
+
+\subsection{Protocol statements moved from the main text, by main-text section}
+
+\emph{Abstract.} The abstract of the earlier version printed the count at $115$ qubits as ``$21$ at $115$ ($27$ with % src: rdq:jstar.115_m_s.sec2 (21; 4.0); rdeq:jstar.115_m_s.sec2_e1 (27; 3.4)
+certificates added afterwards)''.
+
+\emph{Introduction.} ``\dots\ and at $21$ at % src: rdq:jstar.115_m_s.sec2 (21; 4.0)
+$115$ ($27$ with certificates added after the analysis was declared).'' ``The public labels are over-ordered % src: rdeq:jstar.115_m_s.sec2_e1 (27; 3.4)
+there, as our emulation of the first stage of the generating method had indicated (main-text Sec.~IV~B).''
+On the bias against the energy: ``For that first stage the bias lies close to one
+curve per coupling in the energy error per site, found after the data were in hand and then tested under rules
+fixed in writing beforehand.''
+
+\emph{Main-text Sec.~IV~A (the certification map).} ``At $n=115$ certificates % src: def:phase3/full_runs/real_data/DECLARATION.md (n = 115)
+existed only at $\Jz=4.0$ and $6.0$ when the analysis was declared; an extension declared with it and computed
+afterwards (Methods) raises $\ms$ there from $21$ to $27$ couplings % src: rdeq:jstar.115_m_s.sec2_e1 (27; 3.4); rdeq:jstar.115_m_s.sec2 (21)
+($\Jz=3.4$--$6.0$) and $\Czz$ to $25$ ($\Jz=3.6$--$6.0$).'' % src: rdeq:jstar.115_Czz_bar.sec2_e1 (25; 3.6)
+``For sector
+states alone at the published energy, the bulk-site and single-edge labels at $n=57$, $\Jz=6.0$ are within $\tau$
+($0.9770$ and $0.9737\,\tau$, DMRG-referenced): a claim fixed in advance for the figures-based map, that no local % src: file:phase3/full_runs/real_data/RESULTS.md (0.9770 and 0.9737 tau); rdm:rows[n=57,Jz=6.0,label=Z_bulk].like.w_out_over_tau (0.97698)
+label is certified at any computed point, fails in that form; in the window of energy and mean magnetization these
+two rows are undecided, since no certificate was computed for a local label.''
+``A map that we had built earlier from energies digitized from the
+dataset paper's figures agrees with this one row by row (Sec.~S3); the agreement had been seen before
+the analysis of the public data was declared and is a consistency check, not a blind prediction.''
+``On the averaged rows with
+$\Jz\ge2.0$, the set fixed in advance, the thresholds of the averages do not drift, \dots''
+
+\emph{Main-text Sec.~IV~B (the method class inside the window).} On the authors' code: ``this block is one of two
+variants we had built before we knew the code, and in our emulation it reproduces the reported gain and leaves the
+bias-versus-energy relation unchanged.''
+On the public labels: ``Sign and trend were tests fixed in writing before they ran, after an initial look at
+the data that had already shown them for $\ms$ and, through two summary statistics, for the single sites (Methods;
+exceptions in Sec.~S18).''
+On the device at $\Jz=1.2$: ``in this run the
+truncation creates most of the bias and the device noise adds $+0.057$ (one job, not repeated).'' % src: qpu:points.1.2.D3_dm_s_device_minus_control (0.0572)
+
+\emph{Main-text Sec.~V (the bias against the energy).} Opening: ``This section looks at that path: a curve of the
+bias against the energy error, found by exploration on the emulated
+first stage after its data were in hand, and then four tests whose rules we fixed in writing before running them.''
+From the paragraph \emph{Limits}: ``on the public labels its ratios stay inside the
+declared band at $n=57$ and it overstates the bias at $n=115$, so its declared test fails (below).'' % src: def:phase3/full_runs/real_data/DECLARATION.md (n = 57, 115)
+\emph{Declared tests}: ``We then fixed four tests in writing, their rules checksummed before the computations started
+(Methods; Sec.~S14 and Sec.~S18). One applies the recipe of the $n=19$ curve, unchanged, to emulated
+labels at seven new couplings that lie between those explored ($\Jz=1.5$ to $3.2$). The rule, written with the % src: def:phase3/full_runs/final_tests/DECLARATION.md (1.5, 1.7, 2.8, 3.2)
+exploratory values in hand, asked for mean misses of at most $0.2$ ($n=57$) and $0.6\,\tau$ ($n=115$) \dots'' % src: fta:rule.limit57 (0.2); fta:rule.limit115 (0.6)
+\emph{The curve on the public labels}: ``It was fixed after an initial
+look at the data, which had shown the bias and the energy errors but no ratio between them (Methods).''
+``The test nevertheless fails, on its second condition \dots\ There the public bias is about a
+quarter smaller than the curve of the first stage, and by the rule written beforehand the curve stays restricted to
+that stage.''
+\emph{Disordered lattices}: ``Against a regression on the same local
+couplings, a comparison added after the outcome was known, the label helps in the mean \dots; a model that combines
+the label with embedded $13$-site clusters, tried afterwards, \dots'' % src: file:phase3/full_runs/real_data/checks/r11/combine_b.py (13-site clusters)
+\emph{A processor label}: ``The run at $\Jz=6.0$ was not submitted % src: file:phase3/full_runs/final_tests/RESULTS.md (6.0)
+on the day of the other tests, a departure from the declared procedure; it was submitted two days later, under added
+conditions that could stop it but not cause it, ran on 2026-11-10, and both bit-order checks passed (Methods).'' % src: file:phase3/full_runs/final_tests/RESULTS.md (2026-11-10)
+``A control
+computed after the result shows how little its dynamics adds \dots''
+Closing paragraph: ``\emph{What the energy says where it certifies nothing.} For this method class and this model the answer is
+modest: the energy error per site estimates the size of the label error, within the limits listed above, and
+corrected labels did not improve on classical estimates.''
+
+\emph{Main-text Sec.~VI (what a learner can guarantee).} On the public labels: ``The tests and their pass rules were fixed in
+writing before they were run, after an initial look at the data that included the energies and the labels of $\ms$
+against their reference but no learning result (Methods); $n=57$ decides and $n=115$ is reported.'' % (sizes)
+``A small neural network, run after the primary result, shows the same pattern in
+weaker form \dots''
+``\dots\ and with the
+certificates computed after the analysis was declared (a secondary analysis, after the primary result was
+known) the same labels show the pattern of $n=57$ \dots'' % (sizes)
+``\emph{What the emulation adds.} Run before the public labels were analysed, on labels of our emulation of the
+first stage of the generating method, the same protocol had shown the same failure, with larger misses, \dots''
+On the benchmark: ``To test the rule and the learning statements away from the dataset's model, with predictions written down in
+advance, we used the benchmark introduced with provable ground-state learning \dots''
+
+\emph{Main-text Sec.~VII (Conclusion).} ``\dots\ at
+$26$ of its $45$ training couplings at $57$ qubits and at $21$ at $115$ ($27$ with certificates added after the % src: rdq:jstar.57_m_s.sec2 (26; 3.5); rdq:jstar.115_m_s.sec2 (21; 4.0); rdeq:jstar.115_m_s.sec2_e1 (27; 3.4)
+analysis was declared) \dots''; ``\dots\ nor, in a test declared in advance, on local classical estimates on
+disordered lattices.''
+
+\emph{Main-text Sec.~VIII (Methods).} The following paragraphs of the Methods were replaced by the paragraph
+\emph{Protocol} and by shorter method statements.
+
+``\emph{Row rule.} \dots\ with the error at $\Jz=1.6$ in the numerator, the form we used before the
+energies at the test couplings were known, it is more than $85$ ($n=57$) and $60$ ($n=115$) for $\ms$.'' % src: rdq:accuracy_factors.57.m_s.headline_F_B (85); rdq:accuracy_factors.115.m_s.headline_F_B (60)
+
+``\emph{Certificates added after the declaration.} The declaration of the analysis provided for further $\ms$
+certificates, kept in a separate column. Couplings in order of priority, optimizer settings, field grid, stopping
+rule, two independent exact verifiers and a time cap were fixed in writing, with a checksum, before the search
+started; it returned $48$ certificates, all accepted by both verifiers (Sec.~S4 and Sec.~S17).'' % src: rdeq:certificates_E1 (48)
+
+``\emph{Learning test.} \dots\ The tests are declared,
+not blind (\emph{Tests on the public data} below). The primary set of the constructive test is the most stringent
+of three nested sets (labels certified to $\tau$, $3\tau/4$ and $\tau/2$) that has at least $15$ couplings, a rule % src: def:phase3/full_runs/real_data/DECLARATION.md (at least 15 couplings)
+taken from part (d) of Proposition~2 before any interval at a published energy had been computed; % (structural: proposition number of the main text)
+its $200$ splits are drawn from a generator seeded by the checksum of the declaration. The secondary run on the sets extended by the % src: rdl:summary.57.f3.sets.S_1_2.models.M1.n_splits (200)
+certificates computed afterwards used the same code, unchanged, after the primary result was known. The neural
+models were completed after the primary result, with the declared code unchanged (Sec.~S19).''
+
+``\emph{Declared tests.} The rules of the tests of main-text Sec.~V on emulated labels, on disordered lattices and on
+a processor label were written down, and their SHA-256 checksum was % src: derived: SHA-256 is a name, 256
+computed on our own machine, minutes before the virtual machine started; the device test's protocol was completed in
+two addenda checksummed later, each before any processor use; no third-party registry was used. All $128$ % src: file:phase3/full_runs/final_tests/RESULTS.md (128)
+computing tasks finished, the declared device job ran later than declared, and the six deviations are listed in
+Sec.~S14. Labels use the % src: file:phase3/full_runs/final_tests/RESULTS.md (128); file:phase3/full_runs/final_tests/DEVIATIONS.md (items 1-6)
+emulation of main-text Sec.~IV~B, with time steps interpolated at couplings outside the published table. Labels and
+predictors at the new couplings did not exist before the test; DMRG references at $n=57$, $\Jz=2.8$ and $3.2$ did, and % src: file:phase3/full_runs/final_tests/RESULTS.md (2.8, 3.2)
+were recomputed, not read.
+For the proved intervals at $\Jz=4.0$ and $6.0$ the device configurations were rebuilt, the energy of the rounded Ritz % src: file:phase3/full_runs/qpu/RESULTS.md (4.0); file:phase3/full_runs/final_tests/RESULTS.md (6.0)
+vector was computed in rational arithmetic and inserted in the certificates ($18$ at $6.0$, six of them new), and $\tau$ % src: def:phase3/full_runs/final_tests/ADDENDUM_C3b.md (18 at Jz = 6; 6 new); ft3:n_new_verified (6)
+is $6\%$ of the lower end of $|O|$, since no reference is used; the stored record holds that rational number and a % src: derived: 0.06 = 6 %
+checksum of the integer vector, not the vector (Sec.~S14). The declared device run at $\Jz=6.0$ passed its % src: file:phase3/full_runs/final_tests/RESULTS.md (6.0)
+condition in simulation, but on the day of the other tests the declared rule selected a device for which an
+added noise check predicted failure, and we did not submit, a departure from the declared procedure. Two days
+later the device used before offered a layout again; before the job was prepared we recorded that it would run
+only on that device, with no fall-back and under a score limit, conditions that could stop the run but not
+cause it (Sec.~S14, with the numbers). The job ran on 2026-11-10, both bit-order checks passed, and % src: file:phase3/full_runs/final_tests/RESULTS.md (2026-11-10)
+its exact Rayleigh quotient and its interval were computed as declared. At this coupling a
+classical energy gives a narrower interval: $0.12\,\tau$, against $0.50\,\tau$ for the device label (noiseless control % src: ftx:intervals.dmrg_E0.m_s.w_over_tau (0.1232); ft3:C3.rec.m_s.w_over_tau (0.4992)
+of the identical circuits: $0.18\,\tau$).'' % src: ftx:intervals.noiseless_control.m_s.w_over_tau (0.1842)
+
+``\emph{Tests on the public data.} The analyses of the public data~\cite{jaderberg2026data} (the map of
+main-text Sec.~IV~A, the tests of sign, trend and curve of main-text Secs.~IV~B and~V, the learning
+tests of main-text Sec.~VI) were fixed in writing in one document, whose SHA-256 checksum was computed on our own % src: derived: SHA-256 is a name, 256
+machine on 2026-11-12, before any of them ran; no third-party registry was used. They were declared after an initial % src: file:phase3/full_runs/real_data/DECLARATION_hash_time.txt (2026-11-12T19:22:32Z)
+look at the data: they are declared, not blind. That look had shown the published energies at all $100$ points, the % src: derived: 2 sizes x 50 couplings = 100 (rdp:sizes.57.n_couplings)
+published $\ms$ against its reference, two summary statistics of the single sites (the greatest site error and the
+fraction of sites more ordered than the reference), the sum of the published site magnetizations, the status of
+$\ms$ under the sector window with the corresponding filter counts, and the accuracy needed for $\ms$ at the test
+couplings (complete list: Sec.~S17). It had not shown any exact interval at a published energy, any correlation or loop against its reference,
+any single site beyond those two statistics, any
+ratio of a bias to the curve, or any learning result. The reference values (the authors'
+DMRG, and ours where stored), their agreement and an independent recomputation of the tests of the bias are in
+Sec.~S17 and Sec.~S18.''
+
+``\emph{Protocol and outcomes.} For each computation at $n\ge19$ except the learning study on emulated labels % src: def:phase3/full_runs/map/DECLARATION.md (n >= 19)
+(Sec.~S8), the exploratory part of main-text Sec.~V, which has no prior declaration, the gain
+over the regression on local couplings in the disordered-lattice test, and the noise scan and expected intervals at
+$\Jz=6.0$ added after the declaration (Sec.~S14), % src: file:phase3/full_runs/final_tests/RESULTS.md (6.0)
+the labels, grids, windows, thresholds and decision rules were written down and time-stamped in advance; deviations
+were dated; only the analyses of the public data were declared after an initial look. That learning
+study's design is in its script header, fixed before its outputs were read but not time-stamped; its
+Proposition~2 computation was time-stamped before it ran. Outcomes are reported with the same % (structural: proposition number of the main text)
+prominence whether or not they meet the plan, each where it occurs (main-text Secs.~IV--VI), and listed together in Sec.~S11. All
+computations ran on CPUs (cloud virtual machines and a laptop), apart from the device runs.''
+

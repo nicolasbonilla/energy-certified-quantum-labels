@@ -2,12 +2,12 @@
   "certificates": 316,
   "guardian": {
     "main.tex": {
-      "CONTEXT": 165,
+      "CONTEXT": 154,
       "MISSING": 0,
-      "PATH": 271,
-      "STRING": 443,
-      "UNCHECKED": 72,
-      "total": 951,
+      "PATH": 258,
+      "STRING": 389,
+      "UNCHECKED": 66,
+      "total": 867,
       "unresolved_items": 0
     },
     "supplement.tex": {

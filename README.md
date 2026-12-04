@@ -1,12 +1,12 @@
 <div align="center">
 
-# What a sample's energy certifies about quantum-generated training labels
+# Energy Accuracy and System Size Determine Which Quantum-Generated Training Labels Can Be Certified
 ### *replication package: data, code, certificates and manuscript sources*
 
 **Nicolás Bonilla Vargas** &nbsp;[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--6155--4391-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-6155-4391)<br>
 Universidad Nacional de Colombia, Bogotá, Colombia · SRH University, Munich, Germany · Daita AI, Munich, Germany
 
-[![Package](https://img.shields.io/badge/package-1.0.4-lightgrey.svg)](CITATION.cff)
+[![Package](https://img.shields.io/badge/package-1.0.5-lightgrey.svg)](CITATION.cff)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/paper%2C%20data%2C%20docs-CC--BY--4.0-lightgrey.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](requirements.txt)
@@ -14,14 +14,14 @@ Universidad Nacional de Colombia, Bogotá, Colombia · SRH University, Munich, G
 
 </div>
 
-> **Status.** Version 1.0.4 of this package accompanies the manuscript *What a sample's energy certifies about quantum-generated training labels* ([`paper/main.pdf`](paper/main.pdf),
+> **Status.** Version 1.0.5 of this package accompanies the manuscript *Energy Accuracy and System Size Determine Which Quantum-Generated Training Labels Can Be Certified* ([`paper/main.pdf`](paper/main.pdf),
 > Supplemental Material [`paper/supplement.pdf`](paper/supplement.pdf)). Repository: <https://github.com/nicolasbonilla/energy-certified-quantum-labels>. Archived copy: [doi:10.5281/zenodo.24216375](https://doi.org/10.5281/zenodo.24216375) (resolves to the latest version). The article is not on arXiv yet.
 > Every number printed in the two documents carries a comment that names its source, and a script checks the
 > numbers against the stored files so named ([Quick start](#quick-start)).
 
 ## Abstract of the article
 
-> Quantum processors now supply training labels for machine learning of quantum matter; each sample's energy is a scalable quality check. We determine, label by label, what any energy-only certificate can guarantee and the accuracy it requires. A label stays certifiable at large size exactly when shifting it costs energy linear in size: local labels lose certification beyond a size inversely proportional to the energy error per site; averages keep it under a uniform-gap hypothesis. For the model of a public 57- and 115-qubit dataset we prove the hypothesis at strong anisotropy, above a threshold that is not explicit; in the dataset's range it remains a hypothesis. The published energy and site magnetizations, taken as those of one state, certify in exact arithmetic, with no reference value, the order parameter to 6% at 26 of 45 training couplings at 57 qubits and 21 at 115 (27 with certificates added afterwards), where an exact 19-site calculation is within 1.3% of the reference. Near the isotropic point, where the test couplings lie, the order parameter needs an energy error more than 110 times smaller at 57 qubits (79 at 115); explicit states show that no analysed label is certified. The public labels are over-ordered there; at 57 qubits a cubic model trained on them inherits the bias: its standard prediction intervals contain 41 of 45 held-out labels but the authors' reference value at none (11 of 45 at 115). Intervals calibrated on the 18 labels certified to half the tolerance stay below the tolerance and contain the reference value, which varies little there, in all 200 splits, also for a control trained on uncertified labels; with all certified labels they mostly exceed it. One processor point of ours is certified with no reference value, where a classical energy does better. We propose that datasets report each label's interval width alongside the best classical estimate.
+> Quantum-generated training labels need checks that scale. Each sample's energy gives one; we determine what it certifies, label by label. We prove that, at a fixed energy error per site, a label stays certifiable by its energy as the system grows exactly when shifting it costs energy extensive in the size. Single-site labels therefore lose certification beyond a size inversely proportional to that error. Intensive averages keep it under a uniform-gap hypothesis, which we prove for the model of a public 57- and 115-qubit dataset at strong anisotropy and assume in the dataset's coupling range. If the dataset's published energy and site magnetizations come from one state, they certify the order parameter to 6% without reference values. This holds at 26 of 45 training couplings at 57 qubits and 21 at 115, where a 19-site calculation is within 0.9% of the DMRG reference. Near the isotropic point, where the test couplings lie, nothing analysed is certified. There the order parameter needs an energy error per site over 110 times smaller than published at 57 qubits (79 at 115). Validation misses the labels' over-ordering: standard prediction intervals of a cubic model trained on them contain 41 of 45 held-out 57-qubit labels but the authors' reference at none. Calibrated on the 18 labels certified to half the tolerance, intervals stay below the tolerance and contain the reference, which varies little over those couplings, in all 200 splits. We propose reporting each label's interval width alongside the best classical estimate.
 
 The dataset studied is that of Jaderberg *et al.*, [arXiv:2606.15983](https://arxiv.org/abs/2606.15983);
 its labels, energies and reference values are public in the authors' repository
@@ -80,7 +80,7 @@ and two classical extrapolations that use no quantum data.
 
 | Level | What you can re-run on a laptop | Command | Time (laptop, 2 threads) |
 |---|---|---|---|
-| Numbers | Every number printed in `main.tex` and `supplement.tex` against the source named in its `% src:` comment. A number is looked up in the stored file that the comment names (`PATH`: at the cited entry; `STRING`: as text in the file); model constants and grid values (`CONTEXT`) and numbers derived from cited values or marked as structural (`UNCHECKED`) are listed, not looked up: about a quarter of the numbers of the main text and a third of those of the Supplement. `MISSING` counts the numbers with no source. Recorded when the package was built: main text 951 numbers, 0 `MISSING`; Supplement 4425 numbers, 0 `MISSING`. | `python run_checks.py numbers` | seconds |
+| Numbers | Every number printed in `main.tex` and `supplement.tex` against the source named in its `% src:` comment. A number is looked up in the stored file that the comment names (`PATH`: at the cited entry; `STRING`: as text in the file); model constants and grid values (`CONTEXT`) and numbers derived from cited values or marked as structural (`UNCHECKED`) are listed, not looked up: about a quarter of the numbers of the main text and a third of those of the Supplement. `MISSING` counts the numbers with no source. Recorded when the package was built: main text 867 numbers, 0 `MISSING`; Supplement 4425 numbers, 0 `MISSING`. | `python run_checks.py numbers` | seconds |
 | Certificates | The 316 stored certificate files prove 253 distinct bounds (some certificates are kept in two folders, as a copy or as a second run: `phase3/full_runs/real_data/checks/r11/certificate_counts_out.txt`). They are operator inequalities with rational coefficients. A verifier written as separate code (it imports neither the optimizer nor the stored verifier) re-proves each one in exact arithmetic (operator identity and positivity of every block). A sample of 5 by default, all with `--all`. | `python run_checks.py certificates` | about 1 minute for the sample |
 | Map on the public data | The declared map code is run again on the converted public data, the stored certificates and the stored states, into a temporary folder; its six outputs are compared with the stored ones by SHA-256 (see the note on comparisons below). | `python run_checks.py map` | about 5 minutes |
 | Bias | The declared tests of the sign, trend and size of the bias of the public labels. | `python run_checks.py bias` | seconds |
@@ -221,29 +221,25 @@ source comments; the same information for every line of both documents is in the
 
 | Line of `main.tex` | Printed | In the sentence | Guardian | Stored file | Key |
 |---|---|---|---|---|---|
-| 55 | `57` | …57 - and 115 -qubit dataset we prove th… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
-| 55 | `115` | …57 - and 115 -qubit dataset we prove the hypothesi… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
-| 57 | `6` | …erence value, the order parameter to 6 % at 26 of… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
-| 57 | `26` | …lue, the order parameter to 6 % at 26 of… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `jstar.57_m_s.sec2` |
-| 58 | `45` | …45 training couplings at 57 qubits an… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 58 | `57` | …45 training couplings at 57 qubits and 21 at 115 ( 27 with… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 58 | `21` | …raining couplings at 57 qubits and 21 at 115 ( 27 with certificates add… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `jstar.115_m_s.sec2` |
-| 58 | `115` | …couplings at 57 qubits and 21 at 115 ( 27 with certificates added afterw… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 58 | `27` | …gs at 57 qubits and 21 at 115 ( 27 with certificates added afterwards),… | PATH | `phase3/full_runs/real_data/e1/map_e1/map_summary.json` | `jstar.115_m_s.sec2_e1` |
-| 59 | `19` | …19 -site calculation is within 1.3 % o… | STRING | `phase3/full_runs/real_data/checks/r11/fn_abstract_n19_percent_out.txt` | (the printed string occurs in the file) |
-| 59 | `1.3` | …19 -site calculation is within 1.3 % of the reference. Near the… | STRING | `phase3/full_runs/real_data/checks/r11/fn_abstract_n19_percent_out.txt` | (the printed string occurs in the file) |
-| 60 | `110` | …eter needs an energy error more than 110 times… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `accuracy_factors.57.m_s.headline_F_A` |
-| 61 | `57` | …smaller at 57 qubits ( 79 at 115 ); explicit sta… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 61 | `79` | …smaller at 57 qubits ( 79 at 115 ); explicit states show that… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `accuracy_factors.115.m_s.headline_F_A` |
-| 61 | `115` | …smaller at 57 qubits ( 79 at 115 ); explicit states show that no analy… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 62 | `57` | …labels are over-ordered there; at 57 qubits a cubic model trained on them… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
-| 63 | `41` | …prediction intervals contain 41 of 45 held-out labels but the auth… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.models.poly3_invJ.real.ind.label_covered` |
-| 63 | `45` | …prediction intervals contain 41 of 45 held-out labels but the authors' ref… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 63 | `11` | …he authors' reference value at none ( 11 of 45… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.115.models.poly3_invJ.real.ind.truth_covered` |
-| 63 | `45` | …prediction intervals contain 41 of 45 held-out labels but the authors' ref… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
-| 64 | `115` | …at 115 ). Intervals calibrated on the 18 l… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
-| 64 | `18` | …115 ). Intervals calibrated on the 18 labels certified to half the toleran… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.f3.sets.S_1_2.size` |
-| 65 | `200` | …e, which varies little there, in all 200 splits, also for a control trained o… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.f3.sets.S_1_2.models.M1.n_splits_W` |
+| 55 | `57` | …h we prove for the model of a public 57 - and… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
+| 56 | `115` | …115 -qubit dataset at strong anisotropy a… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
+| 58 | `6` | …6 % without reference values.… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
+| 59 | `26` | …This holds at 26 of 45 training couplings at 57 q… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `jstar.57_m_s.sec2` |
+| 59 | `45` | …This holds at 26 of 45 training couplings at 57 qubits an… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
+| 59 | `57` | …t 26 of 45 training couplings at 57 qubits and 21 at 115 ,… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
+| 59 | `21` | …raining couplings at 57 qubits and 21 at 115 ,… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `jstar.115_m_s.sec2` |
+| 59 | `115` | …couplings at 57 qubits and 21 at 115 ,… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
+| 60 | `19` | …where a 19 -site calculation is within 0.9 % o… | STRING | `phase3/full_runs/real_data/checks/r11/fn_abstract_n19_percent_out.txt` | (the printed string occurs in the file) |
+| 60 | `0.9` | …re a 19 -site calculation is within 0.9 % of the DMRG reference.… | UNCHECKED |  | derived: 0.854 % (26 and 21 couplings) rounded up to 0.9 % |
+| 62 | `110` | …needs an energy error per site over 110 times smaller than published at 57… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `accuracy_factors.57.m_s.headline_F_A` |
+| 62 | `57` | …110 times smaller than published at 57 qubits… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
+| 63 | `79` | …( 79 at 115 ).… | PATH | `phase3/full_runs/real_data/out/map_summary.json` | `accuracy_factors.115.m_s.headline_F_A` |
+| 63 | `115` | …( 79 at 115 ).… | CONTEXT |  | (a constant of the model: size, number of training couplings, or a coupling of the grid) |
+| 65 | `41` | …contain 41 of 45 held-out 57 -qubit labels b… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.models.poly3_invJ.real.ind.label_covered` |
+| 65 | `45` | …contain 41 of 45 held-out 57 -qubit labels but the a… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
+| 65 | `57` | …contain 41 of 45 held-out 57 -qubit labels but the authors' refere… | STRING | `phase3/full_runs/real_data/DECLARATION.md` | (the printed string occurs in the file) |
+| 66 | `18` | …Calibrated on the 18 labels certified to half the toleran… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.f3.sets.S_1_2.size` |
+| 67 | `200` | …little over those couplings, in all 200 splits.… | PATH | `phase3/full_runs/real_data/out/learn_real.json` | `summary.57.f3.sets.S_1_2.models.M1.n_splits_W` |
 
 The aliases used in the source comments (`rdq:`, `rdl:`, `map:` ...) are defined in the dictionary `P` at the top of
 `paper/check_numbers.py`.
@@ -372,7 +368,7 @@ leaves out (next section): a checksum run reports those as missing, and every ot
 | the manuscript cut into parts for the writers, and their notes; main.tex and supplement.tex are the assembled documents | `paper/parts/` | - |
 | the popular summary goes to the journal, not to the package | `paper/popular_summary.tex` | - |
 
-How to regenerate or obtain each item: [`docs/LEFT_OUT.md`](docs/LEFT_OUT.md). The package has 8437 files and
+How to regenerate or obtain each item: [`docs/LEFT_OUT.md`](docs/LEFT_OUT.md). The package has 8438 files and
 426 MB. No file is larger than 50 MB.
 
 ## Third-party material
@@ -404,7 +400,7 @@ See [`CITATION.cff`](CITATION.cff). Until the article has an arXiv number or a j
 
 ```bibtex
 @unpublished{BonillaVargas2026EnergyCertifiedLabels,
-  title  = {What a sample's energy certifies about quantum-generated training labels},
+  title  = {Energy Accuracy and System Size Determine Which Quantum-Generated Training Labels Can Be Certified},
   author = {Bonilla Vargas, Nicol\'as},
   note   = {Code and data: https://github.com/nicolasbonilla/energy-certified-quantum-labels, doi:10.5281/zenodo.24216375},
   year   = {2026}

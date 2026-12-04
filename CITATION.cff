@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository or its results, please cite the work below."
 type: software
-title: "Data and code for: What a sample's energy certifies about quantum-generated training labels"
+title: "Data and code for: Energy Accuracy and System Size Determine Which Quantum-Generated Training Labels Can Be Certified"
 authors:
   - family-names: "Bonilla Vargas"
     given-names: "Nicolás"
@@ -11,30 +11,27 @@ authors:
 repository-code: "https://github.com/nicolasbonilla/energy-certified-quantum-labels"
 url: "https://github.com/nicolasbonilla/energy-certified-quantum-labels"
 doi: "10.5281/zenodo.24216375"
-version: "1.0.4"
-date-released: "2026-11-14"
+version: "1.0.5"
+date-released: "2026-12-04"
 abstract: >-
-  Replication package of the article "What a sample's energy certifies about quantum-generated
-  training labels". Abstract of the article: Quantum processors now supply training labels for machine
-  learning of quantum matter; each sample's energy is a scalable quality check. We determine, label by
-  label, what any energy-only certificate can guarantee and the accuracy it requires. A label stays
-  certifiable at large size exactly when shifting it costs energy linear in size: local labels lose
-  certification beyond a size inversely proportional to the energy error per site; averages keep it
-  under a uniform-gap hypothesis. For the model of a public 57- and 115-qubit dataset we prove the
-  hypothesis at strong anisotropy, above a threshold that is not explicit; in the dataset's range it
-  remains a hypothesis. The published energy and site magnetizations, taken as those of one state,
-  certify in exact arithmetic, with no reference value, the order parameter to 6% at 26 of 45 training
-  couplings at 57 qubits and 21 at 115 (27 with certificates added afterwards), where an exact 19-site
-  calculation is within 1.3% of the reference. Near the isotropic point, where the test couplings lie,
-  the order parameter needs an energy error more than 110 times smaller at 57 qubits (79 at 115);
-  explicit states show that no analysed label is certified. The public labels are over-ordered there;
-  at 57 qubits a cubic model trained on them inherits the bias: its standard prediction intervals
-  contain 41 of 45 held-out labels but the authors' reference value at none (11 of 45 at 115).
-  Intervals calibrated on the 18 labels certified to half the tolerance stay below the tolerance and
-  contain the reference value, which varies little there, in all 200 splits, also for a control
-  trained on uncertified labels; with all certified labels they mostly exceed it. One processor point
-  of ours is certified with no reference value, where a classical energy does better. We propose that
-  datasets report each label's interval width alongside the best classical estimate.
+  Replication package of the article "Energy Accuracy and System Size Determine Which
+  Quantum-Generated Training Labels Can Be Certified". Abstract of the article: Quantum-generated
+  training labels need checks that scale. Each sample's energy gives one; we determine what it
+  certifies, label by label. We prove that, at a fixed energy error per site, a label stays
+  certifiable by its energy as the system grows exactly when shifting it costs energy extensive in the
+  size. Single-site labels therefore lose certification beyond a size inversely proportional to that
+  error. Intensive averages keep it under a uniform-gap hypothesis, which we prove for the model of a
+  public 57- and 115-qubit dataset at strong anisotropy and assume in the dataset's coupling range. If
+  the dataset's published energy and site magnetizations come from one state, they certify the order
+  parameter to 6% without reference values. This holds at 26 of 45 training couplings at 57 qubits and
+  21 at 115, where a 19-site calculation is within 0.9% of the DMRG reference. Near the isotropic
+  point, where the test couplings lie, nothing analysed is certified. There the order parameter needs
+  an energy error per site over 110 times smaller than published at 57 qubits (79 at 115). Validation
+  misses the labels' over-ordering: standard prediction intervals of a cubic model trained on them
+  contain 41 of 45 held-out 57-qubit labels but the authors' reference at none. Calibrated on the 18
+  labels certified to half the tolerance, intervals stay below the tolerance and contain the
+  reference, which varies little over those couplings, in all 200 splits. We propose reporting each
+  label's interval width alongside the best classical estimate.
 license:
   - "MIT"
   - "CC-BY-4.0"
@@ -52,7 +49,7 @@ keywords:
   - reproducible research
 preferred-citation:
   type: unpublished
-  title: "What a sample's energy certifies about quantum-generated training labels"
+  title: "Energy Accuracy and System Size Determine Which Quantum-Generated Training Labels Can Be Certified"
   authors:
     - family-names: "Bonilla Vargas"
       given-names: "Nicolás"
