@@ -11,8 +11,8 @@ authors:
 repository-code: "https://github.com/nicolasbonilla/energy-certified-quantum-labels"
 url: "https://github.com/nicolasbonilla/energy-certified-quantum-labels"
 doi: "10.5281/zenodo.24216375"
-version: "1.0.5"
-date-released: "2026-12-04"
+version: "1.0.6"
+date-released: "2026-12-11"
 abstract: >-
   Replication package of the article "Energy Accuracy and System Size Determine Which
   Quantum-Generated Training Labels Can Be Certified". Abstract of the article: Quantum-generated

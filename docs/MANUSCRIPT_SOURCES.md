@@ -9,7 +9,7 @@ copies. The number check (`paper/check_numbers.py`) was run on these copies.
 
 | file | comment-only lines left out | trailing notes cut |
 |---|---|---|
-| `paper/main.tex` | 70 | 4 |
+| `paper/main.tex` | 72 | 4 |
 | `paper/supplement.tex` | 110 | 8 |
 | `paper/tables.tex` | 10 | 2 |
 | `paper/parts/record_from_main_v2.tex` | 14 | 0 |

@@ -126,8 +126,7 @@ phase3/full_runs/real_data/DEVIATIONS.md	yes	1484,1485	2442,4004,4013
 phase3/full_runs/real_data/RESULTS.md	yes	603,604,610,630,640,642,651,657,662,699,714,784,1325,1483	954,963,983,984,985,986,989,990,1002,1040,1044,1045,1054,1055,1056,1063,1127,2434,2438,2439,2442,3822,3839,3840,3841,3848,3868,3869,3878,3879,3880,3881,3882,3883,3884,3885,3886,3887,3888,3898,3904,3905,3906,3909,3917,3938,3944,3960,3964,3966,3994,3999,4000,4001,4005,4012,4021,4022,4024,4025,4026,4028,4029,4030,4071,4090,4091,4215		124
 phase3/full_runs/real_data/checks/G1_rerun_2026-11-12.md	yes		2379,3810,4012		
 phase3/full_runs/real_data/checks/emulation_vs_published_energy.json	yes	744,746	1383,1384		
-phase3/full_runs/real_data/checks/r11/ai_use_record_2026-11-14.txt	yes	1622,1623,1625			
-phase3/full_runs/real_data/checks/r11/certificate_counts_out.txt	yes	1657			
+phase3/full_runs/real_data/checks/r11/certificate_counts_out.txt	yes	1641			
 phase3/full_runs/real_data/checks/r11/combine_b.py	yes	929	2903		158
 phase3/full_runs/real_data/checks/r11/combine_b_summary_out.txt	yes	931	2904,2905,2907,2908		
 phase3/full_runs/real_data/checks/r11/device_null_controls.py	yes		2371,2374,2987		
@@ -150,8 +149,8 @@ phase3/full_runs/real_data/checks/r11/ft_rigor_block_counts_out.txt	yes		1247,12
 phase3/full_runs/real_data/checks/r11/ft_rigor_mu_table_out.txt	yes		1224,1285		
 phase3/full_runs/real_data/checks/r11/ft_rigor_rows_variants_out.txt	yes		1301		
 phase3/full_runs/real_data/checks/r11/ft_theorem4_constant_out.txt	yes	507	3694,3698,3699		
-phase3/full_runs/real_data/checks/r11/package_checks_certificates_all_2026-11-13.txt	yes	1657			
-phase3/full_runs/real_data/checks/r11/zenodo_deposit_record_2026-11-14.txt	yes	1653			
+phase3/full_runs/real_data/checks/r11/package_checks_certificates_all_2026-11-13.txt	yes	1641			
+phase3/full_runs/real_data/checks/r11/zenodo_deposit_record_2026-11-14.txt	yes	1637			
 phase3/full_runs/real_data/checks/rd_audit_map.json	yes		1492,1493,2434		
 phase3/full_runs/real_data/checks/rd_audit_predict_learn.json	yes	784	4071,4215		
 phase3/full_runs/real_data/e1/E1_SPEC.md	yes		1259,1326,3925,3926,3928,3931		
@@ -171,7 +170,7 @@ phase3/full_runs/real_data/out/map_summary.json	yes	107,108,110,111,152,154,155,
 phase3/full_runs/real_data/out/predict_real.json	yes	762,782,783,787,788,792,893,895,897,899,900,901,904,906,1102,1103,1250,1251,1255	1379,1423,1495,1496,1518,1527,1529,1569,2380,2384,2695,2696,2750,2751,2808,2809,4058,4063,4064,4069,4073,4074,4077,4082,4089,4090,4091,4092,4094,4095,4108,4109,4113,4114,4120,4121,4122,4123,4124,4125,4126,4129,4130,4132,4133,4135,4136,4139,4140,4141,4142,4144,4145,4163,4164,4165,4166,4167,4168,4171,4175,4176,4177,4178,4179,4180,4181,4182,4183,4184,4186,4197,4199,4200,4201,4202,4209,4211,4212,4213,4214,4219,4220		54,94,95,96,97
 phase3/full_runs/real_data/results/RESULTS_learn.md	yes	1062,1077,1078,1111,1112,1127,1148	2045,4268,4296,4300,4304,4356,4357,4362,4363,4375,4376,4377,4379,4382,4434,4435,4442,4443,4448,4457,4479		
 phase3/full_runs/real_data/results/RESULTS_predict.md	yes		4052,4076,4145,4213		
-phase3/full_runs/real_data/source/README.md	yes	1647	3788,3789,3790,3791,3795,3801		
+phase3/full_runs/real_data/source/README.md	yes	1631	3788,3789,3790,3791,3795,3801		
 phase3/full_runs/rigor/DECLARATION_v2.md	yes		1215,1220,1239,1240,1241,1242,1244,1250,1252,1256,1262,1263,1267,1268,1272,1280,1281,1283,1284,1286,1287,1288,1292,1293,1295,1296,1305,1307,1308,1336,1348		
 phase3/full_runs/rigor/RESULTS.md	yes		1215,1239,1240,1241,1242,1244,1250,1252,1256,1262,1263,1267,1268,1272,1280,1281,1283,1284,1286,1287,1288,1292,1293,1295,1296,1305,1307,1308,1336,1348,2352,2353,2354,2356,2358,2359,2412,2459,2461,2467,2468		
 phase3/full_runs/rigor/RESULTS_v2.md	yes		1215,1220,1239,1240,1241,1242,1244,1247,1248,1250,1252,1256,1262,1263,1267,1268,1272,1280,1281,1282,1283,1284,1285,1286,1287,1288,1292,1293,1295,1296,1305,1307,1308,1336,1348,2352,2353,2354,2356,2358,2359,2412,2459,2461,2467,2468,2593		

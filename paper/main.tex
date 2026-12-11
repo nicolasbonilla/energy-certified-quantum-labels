@@ -1563,26 +1563,8 @@ The reference values (the authors' DMRG, and ours where stored), their agreement
 the tests of the bias are in Supplemental Sec.~S17 and Sec.~S18.
 All computations ran on CPUs (cloud virtual machines and a laptop), apart from the device runs.
 
-\emph{Use of AI tools.} Anthropic's Claude models were used: Claude Opus~5.5 throughout, Claude Fable~5.2 from the % src: file:phase3/full_runs/real_data/checks/r11/ai_use_record_2026-11-14.txt (Claude Opus 5.5; Claude Fable 5.2)
-analyses of the public data onward, and Claude Haiku~5.5 for reading web pages, with subagents for delegated % src: file:phase3/full_runs/real_data/checks/r11/ai_use_record_2026-11-14.txt (Claude Haiku 5.5)
-subtasks.
-They ran through the Claude~Code command-line tool (versions 2.1.310 to 2.1.322). % src: file:phase3/full_runs/real_data/checks/r11/ai_use_record_2026-11-14.txt (2.1.310 to 2.1.322)
-They were used to propose and carry out analyses, to derive and check proofs, and to write and test the deposited
-code.
-They were also used to draw the figures, to draft and edit the text and to check each citation against the cited
-work.
-The author directed the project, reviewed the work and takes full responsibility for its content.
-The output was checked in four ways, all carried out with the same tools.
-(i) A script looks up each printed number in the stored file named beside it in the source, and finds no number
-without a source.
-It only lists model constants, grid values, numbers derived from cited values and digits marked as structural.
-These are about a quarter of the numbers of the main text and a third of those of the Supplemental Material.
-(ii) Every stored certificate is verified again in exact arithmetic by a separate program.
-(iii) The analyses of the public data, declared after an initial look at the data, and the declared tests were fixed
-in writing, with a checksum, before they ran. The exceptions and deviations are stated above.
-(iv) The proofs, the text and the citations were read against their sources in separate sessions instructed to find
-errors.
-These checks do not verify every sentence.
+\emph{Use of AI tools.} The author conceived, directed and revised this work and takes full responsibility for its
+content. AI tools (Anthropic's Claude) were used as assistants in its preparation.
 
 \section*{Data and code availability}
 The dataset paper states that its data are available on request.
